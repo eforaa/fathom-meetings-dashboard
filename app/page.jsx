@@ -370,7 +370,7 @@ export default async function MeetingsPage({ searchParams }) {
         <div className={styles.brand}>
           <Avocado />
           <span className={styles.brandText}>
-            <span className={styles.brandName}>Fathom</span>
+            <span className={styles.brandName}>{t(lang, 'brand.name')}</span>
             <span className={styles.brandKicker}>{t(lang, 'brand.kicker')}</span>
           </span>
         </div>
@@ -380,6 +380,9 @@ export default async function MeetingsPage({ searchParams }) {
             шапки, и там ей нужна вся ширина. Выход, языки и тема остаются
             на первой — их нажимают, а разделы просматривают. */}
         <nav className={styles.headerNav}>
+          <Link href="/upload" className={styles.settingsLink}>
+            {t(lang, 'nav.upload')}
+          </Link>
           <Link href="/connect" className={styles.settingsLink}>
             {t(lang, 'nav.connect')}
           </Link>

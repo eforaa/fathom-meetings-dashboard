@@ -1,0 +1,122 @@
+/* Экран загрузки записи. Те же размеры и те же токены, что на «Подключении»,
+   чтобы страницы не выглядели из разных приложений. */
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  color: var(--ink-45);
+  text-decoration: none;
+}
+.back:hover { color: var(--ink); }
+
+.title {
+  margin: 0 0 6px;
+  font-size: var(--text-h1);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  margin: 0 0 24px;
+  color: var(--ink-70);
+  line-height: 1.5;
+  max-width: 56ch;
+}
+
+.card {
+  background: var(--paper-raised);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--card-padding);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+/* Настоящий input прячем, а не удаляем: кликом по подписи его открывает
+   браузер, а клавиатура и скринридер по-прежнему его находят. */
+.picker input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.picker {
+  display: inline-block;
+  cursor: pointer;
+}
+
+.pickerLabel {
+  display: inline-block;
+  padding: 9px 16px;
+  border-radius: var(--btn-radius);
+  box-shadow: var(--ring);
+  background: var(--paper);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.picker:hover .pickerLabel { color: var(--sage); }
+
+/* фокус виден: input спрятан, поэтому обводку рисуем на подписи */
+.picker input:focus-visible + .pickerLabel {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+}
+
+.chosen {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.size {
+  color: var(--ink-45);
+  font-variant-numeric: tabular-nums;
+}
+
+.send {
+  padding: 9px 18px;
+  border: none;
+  border-radius: var(--btn-radius);
+  background: var(--sage);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.send:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.done {
+  margin: 0;
+  font-size: 14px;
+  color: var(--sage);
+}
+
+.error {
+  margin: 0;
+  font-size: 14px;
+  color: var(--warn);
+}
+
+.formats {
+  margin: 4px 0 0;
+  font-size: var(--text-tiny);
+  color: var(--ink-45);
+}
