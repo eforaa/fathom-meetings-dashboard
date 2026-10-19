@@ -22,10 +22,12 @@
 process.env.SUPABASE_URL = 'http://dummy';
 process.env.SUPABASE_SERVICE_KEY = 'dummy';
 
+import { readFileSync } from 'node:fs';
 import { check, isTrue, done } from './_check.mjs';
 
 const {
     MAX_BYTES,
+    isRecording,
     audioKind,
     checkUpload,
     storagePath,
@@ -174,6 +176,32 @@ isTrue(
     const b = recordingIdFor('abc');
     check('один и тот же ключ даёт один и тот же идентификатор', a, b);
     isTrue('разные ключи дают разные', recordingIdFor('abc') !== recordingIdFor('xyz'));
+}
+
+// --- что считается записью ---------------------------------------------------
+
+isTrue('строка с источником upload — запись', isRecording({ source: 'upload' }));
+isTrue('строка из Fathom — не запись', !isRecording({ source: 'fathom' }));
+isTrue('строка без источника — не запись', !isRecording({}));
+isTrue('null не роняет проверку', !isRecording(null));
+
+// --- колонка источника должна доезжать до списка -----------------------------
+//
+// Повод настоящий и дорогой. Список запрашивает НЕ все колонки, а
+// перечисленные поимённо. Если source туда не попадёт, у каждой строки он
+// окажется undefined, секция «Аудиозаписи» будет всегда пустой, а выглядеть
+// это будет как «записи не сохраняются». Ровно так однажды сломались конспекты:
+// их не было в выборке, и фильтр «без конспекта» считал пустыми все встречи.
+
+{
+    const queries = readFileSync('lib/queries.js', 'utf8');
+    const list = queries.slice(
+        queries.indexOf('const LIST_COLUMNS = ['),
+        queries.indexOf('].join'),
+    );
+
+    isTrue('source есть в выборке списка', /'source'/.test(list));
+    isTrue('состояние расшифровки тоже', /'transcription_status'/.test(list));
 }
 
 done();

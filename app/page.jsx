@@ -53,6 +53,8 @@ import SignOut from './signout';
 import ThemeToggle from './toggle';
 import SortableHeader from './sortable-header';
 import ArchiveFilter from './archive-filter';
+import SourceFilter from './source-filter';
+import { isRecording } from '@/lib/recordings';
 import ShortcutsHelp from './shortcuts-help';
 import SyncAlert from './sync-alert';
 import PreviewProvider from './preview';
@@ -284,6 +286,10 @@ export default async function MeetingsPage({ searchParams }) {
   //тогда архив просто пуст: ни одна встреча не помечена
   const archivedCount = all.filter((m) => m.archived).length;
   const showArchived = sp.archived === '1';
+  //сколько записей вообще есть — счётчик на кнопке, чтобы загруженный файл
+  //не выглядел пропавшим, пока смотришь встречи
+  const recordingsCount = all.filter(isRecording).length;
+  const showRecordings = sp.recordings === '1';
 
   const onlyNameless = sp.nameless === '1';
   //ещё два пробела в данных, по которым ищут, когда садятся прибирать список:
@@ -298,6 +304,11 @@ export default async function MeetingsPage({ searchParams }) {
   //архив либо показывается один, либо не показывается вовсе — смешивать их в
   //одном списке значит вернуть ту же путаницу, ради которой отметка и заведена
   let meetings = chosen.filter((m) => Boolean(m.archived) === showArchived);
+  //Записи и встречи — два разных списка, а не два вида одного.
+  //У встречи есть участники и конспект Fathom, у записи — файл и пока ничего
+  //больше; вперемешку свежая заметка садится между вчерашними планёрками, и
+  //каждый раз приходится отделять одно от другого глазами.
+  meetings = meetings.filter((m) => isRecording(m) === showRecordings);
   if (onlyNameless) meetings = meetings.filter((m) => NEEDS_NAME.has(meetingTitleSource(m)));
   if (onlyNoSummary) meetings = meetings.filter((m) => !meetingSummary(m));
   //фильтры складываются: «без типа» и «без оценки» вместе покажут те, у
@@ -494,6 +505,8 @@ export default async function MeetingsPage({ searchParams }) {
                     types={MEETING_TYPES.map((key) => ({ key, label: typeLabel(key, lang) }))}
                   />
                   {/* архив — не пробел в данных, а другой список, и живёт отдельно */}
+                  {/* записи — другой список, а не пробел в данных */}
+                  <SourceFilter count={recordingsCount} />
                   <ArchiveFilter count={archivedCount} />
                   <ColumnManager />
                 </div>
