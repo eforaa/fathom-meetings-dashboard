@@ -135,3 +135,5 @@
 .searchBar button { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--rule); border-radius: 50%; background: var(--paper-raised); color: var(--ink); cursor: pointer; }
 .searchBar a { padding: 8px; color: var(--ink-70); text-decoration: none; }
 @media(max-width:600px) { .identities { overflow-wrap: anywhere; } .chip { max-width: 100%; } }
+
+.name, .mtitle, .chipName { overflow-wrap: anywhere; }
