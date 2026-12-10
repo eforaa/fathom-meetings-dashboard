@@ -285,3 +285,17 @@
   line-height: 1.4;
   color: var(--ink-45);
 }
+
+/* Flat tag list from the approved mockup. */
+.panel { border-top: 1px solid var(--rule); border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; padding: 18px 0 8px; overflow: visible; }
+.head { padding: 0 0 14px; }
+.title { font-family: inherit; font-size: 16px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.all { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 3px; padding: 8px 6px; border-radius: 999px; font-size: 13px; color: var(--ink); }
+.all[data-on='true'] { background: transparent; color: var(--sage); }
+.tree { padding: 0; }
+.node { padding: 8px 6px; gap: 10px; border-radius: 999px; font-size: 13px; color: var(--ink); }
+.twistGap { display: none; }
+.tagIcon { flex-shrink: 0; }
+.add { display: inline-flex; align-items: center; gap: 7px; width: auto; height: auto; min-height: 34px; margin: 10px 0 0; padding: 7px 13px; border: 1px solid var(--sage-edge); border-radius: 999px; color: var(--sage); background: transparent; font-size: 13px; font-weight: 500; line-height: 1.3; }
+.add:hover { background: var(--sage-soft); color: var(--sage); border-color: var(--sage); }
+.add:focus-visible, .all:focus-visible, .node:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }

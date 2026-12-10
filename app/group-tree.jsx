@@ -183,15 +183,7 @@ export default function GroupTree({ groups, members, selected }) {
         <nav className={styles.panel} aria-label={T('groups.title')}>
             <div className={styles.head}>
                 <span className={styles.title}>{T('groups.title')}</span>
-                <button
-                    type="button"
-                    className={styles.add}
-                    disabled={busy}
-                    onClick={() => { setCreating(''); setNewName(''); }}
-                    title={T('groups.new')}
-                >
-                    +
-                </button>
+
             </div>
 
             {error && <p className={styles.error} role="status">{error}</p>}
@@ -205,30 +197,15 @@ export default function GroupTree({ groups, members, selected }) {
                 data-on={selected ? undefined : 'true'}
                 onClick={() => pick(null)}
             >
-                {T('groups.all')}
+                <TagIcon />{T('groups.all')}
             </button>
             <button type="button" className={styles.all}
                 data-on={selected === UNGROUPED ? 'true' : undefined}
                 onClick={() => pick(UNGROUPED)}>
-                {T('groups.ungrouped')}
+                <TagIcon />{T('groups.ungrouped')}
             </button>
 
-            {creating === '' && (
-                <NameInput
-                    value={newName}
-                    onChange={setNewName}
-                    onCommit={() => create(null)}
-                    onCancel={() => setCreating(null)}
-                    label={T('groups.namePlaceholder')}
-                />
-            )}
-
-            {rows.length === 0 ? (
-                <p className={styles.empty}>
-                    {T('groups.empty')}
-                    <span className={styles.emptyHint}>{T('groups.emptyHint')}</span>
-                </p>
-            ) : (
+            {rows.length > 0 && (
                 <ul className={styles.tree}>
                     {rows.map(({ group, depth, hasChildren }) => {
                         const count = counts.get(group.id) ?? { direct: 0, total: 0 };
@@ -288,7 +265,7 @@ export default function GroupTree({ groups, members, selected }) {
                                             onClick={() => pick(group.id)}
                                             title={T('groups.counts', { total: count.total, direct: count.direct })}
                                         >
-                                            <span className={styles.name}>{group.name}</span>
+                                            <TagIcon /><span className={styles.name}>{group.name}</span>
                                             <span className={styles.count}>{count.total}</span>
                                         </button>
                                     )}
@@ -398,6 +375,20 @@ export default function GroupTree({ groups, members, selected }) {
                     })}
                 </ul>
             )}
+            <button type="button" className={styles.add} disabled={busy}
+                onClick={() => { setCreating(''); setNewName(''); }}>
+                <span aria-hidden="true">＋</span>{T('groups.addTag')}
+            </button>
+            {creating === '' && (
+                <NameInput
+                    value={newName}
+                    onChange={setNewName}
+                    onCommit={() => create(null)}
+                    onCancel={() => setCreating(null)}
+                    label={T('groups.namePlaceholder')}
+                />
+            )}
+
         </nav>
     );
 }
@@ -425,4 +416,8 @@ function NameInput({ value, onChange, onCommit, onCancel, label }) {
             onBlur={onCommit}
         />
     );
+}
+
+function TagIcon() {
+    return <svg className={styles.tagIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11Z" /><circle cx="7.5" cy="7.5" r="1" /></svg>;
 }
