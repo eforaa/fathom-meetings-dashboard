@@ -30,3 +30,8 @@
 @media (max-width: 860px) {
   .btn { padding: 3px 9px; font-size: 12px; }
 }
+
+.box { border-radius: 999px; background: var(--paper-raised); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 32px; padding: 6px 13px; border-radius: 999px; font-size: 14px; }
+.btn[data-active='true'] { background: var(--sage-soft); color: var(--sage); font-weight: 600; }
+@media (max-width: 860px) { .btn { padding: 6px 10px; font-size: 13px; } }

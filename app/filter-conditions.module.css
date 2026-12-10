@@ -159,3 +159,5 @@
   cursor: pointer;
 }
 .apply:hover { background: var(--sage-hover); }
+
+.trigger { min-height: 38px; padding: 8px 16px; font-size: 14px; color: var(--ink); background: var(--paper-raised); }

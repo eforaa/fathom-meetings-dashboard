@@ -140,6 +140,7 @@ export default function FilterConditions({ types = [] }) {
                 onClick={() => (open ? setOpen(false) : openPanel())}
                 title={T('cond.title')}
             >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8v8l-4-2v-6Z" /></svg>
                 {T('cond.button')}
                 {appliedCount > 0 && <span className={styles.count}>{appliedCount}</span>}
             </button>

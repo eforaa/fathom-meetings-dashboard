@@ -1226,3 +1226,17 @@
   .darkNavigation .tableScroll { max-height: 70dvh; }
   .sortPopover, .extraPopover { position: fixed; top: 20dvh; right: 16px; }
 }
+
+/* Search-led header, approved variant 02. */
+.catalogueSearch { margin: 0 0 16px; }
+.darkNavigation .metrics { margin-bottom: 20px; }
+.darkNavigation .tableTools { gap: 10px; align-items: center; margin-bottom: 20px; }
+.viewActions { margin-left: auto; display: inline-flex; }
+.darkNavigation .toolDisclosure > summary { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 8px 16px; color: var(--ink); font-size: 14px; }
+.darkNavigation .tableHead { background: light-dark(#f4f7fb, #121828); min-height: 44px; align-items: center; }
+.darkNavigation .tableScroll { max-height: calc(100dvh - 230px); }
+@media (max-width: 860px) {
+  .darkNavigation .tableScroll { max-height: 70dvh; }
+  .darkNavigation .tableTools { gap: 8px; }
+  .darkNavigation .toolDisclosure > summary { padding: 8px 12px; font-size: 13px; }
+}

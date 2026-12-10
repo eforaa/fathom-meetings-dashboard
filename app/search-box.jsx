@@ -22,6 +22,8 @@ export default function SearchBox() {
   }
 
   return (
+    <div className={styles.search}>
+    <svg className={styles.icon} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5 5" /></svg>
     <input
       type="search"
       value={value}
@@ -38,7 +40,10 @@ export default function SearchBox() {
       placeholder={T('search.placeholder')}
       //the shortcuts have to be written down somewhere or nobody finds them
       title={T('search.hint')}
+      aria-label={T('search.placeholder')}
       className={styles.input}
     />
+    <kbd className={styles.shortcut} aria-hidden="true">/</kbd>
+    </div>
   );
 }

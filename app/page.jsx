@@ -16,6 +16,7 @@ import {
   MEETING_TYPES,
 } from '@/lib/format';
 import {
+  buildTags,
   applySlots,
   applyColumnFilters,
   collectFacets,
@@ -448,6 +449,7 @@ export default async function MeetingsPage({ searchParams }) {
               <span><b>{stats.week}</b> {t(lang, 'stats.week').toLowerCase()}</span>
               <span><b>{stats.month}</b> {t(lang, 'stats.month').toLowerCase()}</span>
             </p>}
+            <div className={styles.catalogueSearch}><SearchBox /></div>
             {all.length === 0 ? (
               <EmptyState lang={lang} />
             ) : meetings.length === 0 ? (
@@ -458,9 +460,9 @@ export default async function MeetingsPage({ searchParams }) {
                   {/* the count used to have a line of its own above the table;
                       it says as much from the left end of this row, and the
                       table starts a head higher */}
-                  <span className={styles.count}>
+                  {meetings.length !== all.length && <span className={styles.count}>
                     {t(lang, 'home.count', { shown: meetings.length, total: all.length })}
-                  </span>
+                  </span>}
 
                   {/* какая папка сейчас выбрана — и выход из неё. Без этой
                       плашки отбор виден только в боковой панели, а на узком
@@ -486,7 +488,7 @@ export default async function MeetingsPage({ searchParams }) {
                   {/* выгружается ровно то, что сейчас в списке, и в том же
                       порядке — поэтому id берутся с уже отобранного списка */}
 
-                  <SearchBox />
+
                   {/* именованные виды: вся строка запроса под именем в
                       localStorage, применить = вернуться на неё */}
 
@@ -502,10 +504,10 @@ export default async function MeetingsPage({ searchParams }) {
                   {/* архив — не пробел в данных, а другой список, и живёт отдельно */}
                   {/* записи — другой список, а не пробел в данных */}
                   <details className={styles.toolDisclosure}>
-                    <summary>{t(lang, 'sort.panel')}</summary>
+                    <summary title={t(lang, 'sort.panel')}><NavigationIcon name="list" />{buildTags(lang)[slots[0]?.tag]?.label ?? t(lang, 'sort.panel')} {slots[0]?.direction === 'asc' ? '↑' : '↓'}</summary>
                     <div className={styles.sortPopover}><Slot slots={slots} facetsBySlot={facetsBySlot} groups={groupTags} /></div>
                   </details>
-                  <ViewToggle />
+                  <span className={styles.viewActions}><ViewToggle /></span>
                   <details className={styles.toolDisclosure}>
                     <summary aria-label={({uk: 'Додаткові дії', ru: 'Дополнительные действия', en: 'More actions'})[lang]}>•••</summary>
                     <div className={styles.extraPopover}>
