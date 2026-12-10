@@ -170,3 +170,5 @@
   border-radius: 50%;
   background: var(--ink-25);
 }
+
+.chipSmall { border-radius: 999px; font-size: 12px; }

@@ -13,7 +13,7 @@ import styles from './stats.module.css';
 //на любую ширину и почти ничего не говорила, потому что один серый кусок «без
 //типа» съедал её почти целиком. Полоса у каждой строки своей длины этой беды
 //лишена — строки сравниваются друг с другом, а не с одним великаном.
-export default function Stats({ total, hours, week, month, avg, types, lang }) {
+export default function Stats({ total, hours, week, month, avg, types, lang, compact = false }) {
   const figures = [
     { label: t(lang, 'stats.hours'), value: hours },
     { label: t(lang, 'stats.week'), value: week },
@@ -34,8 +34,8 @@ export default function Stats({ total, hours, week, month, avg, types, lang }) {
     .reduce((top, type) => Math.max(top, type.count), 0);
 
   return (
-    <section className={styles.summary} aria-label={t(lang, 'stats.aria')}>
-      <p className={styles.total}>
+    <section className={`${styles.summary} ${compact ? styles.compact : ""}`} aria-label={t(lang, 'stats.aria')}>
+      {!compact && <><p className={styles.total}>
         <span className={styles.totalValue}>{total}</span>
         <span className={styles.totalLabel}>{t(lang, 'stats.meetings')}</span>
       </p>
@@ -47,8 +47,9 @@ export default function Stats({ total, hours, week, month, avg, types, lang }) {
             <dt className={styles.figureLabel}>{figure.label}</dt>
           </div>
         ))}
-      </dl>
+      </dl></>}
 
+      {compact && <h2 className={styles.typesTitle}>{({uk: "Типи зустрічей", ru: "Типы встреч", en: "Meeting types"})[lang]}</h2>}
       {types.length > 0 && (
         <ul className={styles.split}>
           {types.map((type) => (

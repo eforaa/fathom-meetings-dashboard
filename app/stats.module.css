@@ -221,3 +221,12 @@
     display: none;
   }
 }
+
+.compact { padding: 8px 0 20px; background: transparent; box-shadow: none; border-radius: 0; backdrop-filter: none; }
+.compact::before { display: none; }
+.typesTitle { margin: 0 0 18px; font-size: 16px; font-weight: 600; }
+.compact .split { margin: 0; padding: 0; border: 0; }
+.compact .item { padding: 9px 0; }
+.compact .bar { display: none; }
+.compact .label { font-family: inherit; font-size: 13px; white-space: normal; }
+.compact .count { font-family: inherit; font-size: 13px; }

@@ -422,7 +422,7 @@ export default async function MeetingsPage({ searchParams }) {
         <div className={styles.layout}>
           {/* sorting sits beside the meetings, on the left */}
           <aside className={styles.sidebar}>
-            {stats && <Stats {...stats} lang={lang} />}
+            {stats && <Stats {...stats} lang={lang} compact />}
             {/* папки стоят НАД уровнями группировки: они решают, какие встречи
                 вообще в списке, а группировка — как разложить то, что осталось.
                 Порядок на экране повторяет порядок применения */}
@@ -432,7 +432,7 @@ export default async function MeetingsPage({ searchParams }) {
               members={Object.fromEntries(membership)}
               selected={folderId}
             />
-            <Slot slots={slots} facetsBySlot={facetsBySlot} groups={groupTags} />
+
           </aside>
 
           <div className={styles.content}>
@@ -443,6 +443,11 @@ export default async function MeetingsPage({ searchParams }) {
                 <NavigationIcon name="upload" />{t(lang, 'upload.title')}
               </Link>
             </div>
+            {stats && <p className={styles.metrics}>
+              <span><b>{stats.hours}</b> {t(lang, 'stats.hours').toLowerCase()}</span>
+              <span><b>{stats.week}</b> {t(lang, 'stats.week').toLowerCase()}</span>
+              <span><b>{stats.month}</b> {t(lang, 'stats.month').toLowerCase()}</span>
+            </p>}
             {all.length === 0 ? (
               <EmptyState lang={lang} />
             ) : meetings.length === 0 ? (
@@ -480,16 +485,32 @@ export default async function MeetingsPage({ searchParams }) {
                   )}
                   {/* выгружается ровно то, что сейчас в списке, и в том же
                       порядке — поэтому id берутся с уже отобранного списка */}
-                  <ExportButton ids={meetings.map((m) => m.id)} />
+
                   <SearchBox />
                   {/* именованные виды: вся строка запроса под именем в
                       localStorage, применить = вернуться на неё */}
-                  <SavedViews owner={user?.email} />
+
                   {/* таблица ⇄ карточки; режим живёт в ?view, чтобы делиться ссылкой */}
-                  <ViewToggle />
+
                   {/* четыре пробела в данных — одной кнопкой с галочками.
                       Порознь они занимали 452 пикселя и не помещались в ряд
                       ни на одном телефоне */}
+                  {/* условия «И/ИЛИ» поверх колоночных фильтров */}
+                  <FilterConditions
+                    types={MEETING_TYPES.map((key) => ({ key, label: typeLabel(key, lang) }))}
+                  />
+                  {/* архив — не пробел в данных, а другой список, и живёт отдельно */}
+                  {/* записи — другой список, а не пробел в данных */}
+                  <details className={styles.toolDisclosure}>
+                    <summary>{t(lang, 'sort.panel')}</summary>
+                    <div className={styles.sortPopover}><Slot slots={slots} facetsBySlot={facetsBySlot} groups={groupTags} /></div>
+                  </details>
+                  <ViewToggle />
+                  <details className={styles.toolDisclosure}>
+                    <summary aria-label={({uk: 'Додаткові дії', ru: 'Дополнительные действия', en: 'More actions'})[lang]}>•••</summary>
+                    <div className={styles.extraPopover}>
+                      <ExportButton ids={meetings.map((m) => m.id)} />
+                      <SavedViews owner={user?.email} />
                   <GapsMenu
                     counts={{
                       nameless: namelessCount,
@@ -498,15 +519,11 @@ export default async function MeetingsPage({ searchParams }) {
                       norating: noRatingCount,
                     }}
                   />
-                  {/* условия «И/ИЛИ» поверх колоночных фильтров */}
-                  <FilterConditions
-                    types={MEETING_TYPES.map((key) => ({ key, label: typeLabel(key, lang) }))}
-                  />
-                  {/* архив — не пробел в данных, а другой список, и живёт отдельно */}
-                  {/* записи — другой список, а не пробел в данных */}
-                  <SourceFilter count={recordingsCount} />
-                  <ArchiveFilter count={archivedCount} />
-                  <ColumnManager />
+                      <SourceFilter count={recordingsCount} />
+                      <ArchiveFilter count={archivedCount} />
+                      <ColumnManager />
+                    </div>
+                  </details>
                 </div>
 
                 {/* отметка строк — одно состояние на таблицу: шапка, строки и
@@ -664,8 +681,7 @@ export default async function MeetingsPage({ searchParams }) {
 //one meeting as a row of the grid
 function MeetingRow({ meeting, participants, longest, columns, lang, selectLabel }) {
   const minutes = meeting.duration_minutes;
-  const barWidth =
-    longest > 0 && minutes ? Math.max(4, Math.round((minutes / longest) * 100)) : 0;
+
   const fields = meeting.custom_fields ?? {};
   const source = meetingTitleSource(meeting);
   const unnamed = NEEDS_NAME.has(source);
@@ -707,9 +723,6 @@ function MeetingRow({ meeting, participants, longest, columns, lang, selectLabel
       </span>
 
       <span className={styles.duration} role="cell">
-        <span className={styles.durationTrack}>
-          <span className={styles.durationFill} style={{ width: `${barWidth}%` }} />
-        </span>
         <span className={styles.durationValue}>{formatDuration(minutes, lang)}</span>
       </span>
 
@@ -745,11 +758,14 @@ function AvatarStack({ participants, lang }) {
 
   return (
     <span className={styles.people} title={names} role="cell">
-      {shown.map((person) => (
-        <span key={person.id} className={styles.personName}>
-          {person.name || person.email}
-        </span>
-      ))}
+      <span className={styles.avatarGroup} aria-hidden="true">
+        {shown.map((person, index) => <span key={person.id} className={styles.initialAvatar} data-tone={index % 2}>
+          {(person.name || person.email || '?').trim().split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase()}
+        </span>)}
+      </span>
+      <span className={styles.participantNames}>
+        {shown.map((person) => <span key={person.id} className={styles.personName}>{person.name || person.email}</span>)}
+      </span>
       {hidden > 0 && <span className={styles.morePeople}>{t(lang, 'row.more', { n: hidden })}</span>}
     </span>
   );

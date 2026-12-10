@@ -1187,3 +1187,42 @@
   .darkNavigation .tableScroll { max-height: 70dvh; }
   .meetingsHeading h1 { font-size: 22px; }
 }
+
+/* Approved capsule controls and streamlined catalogue. */
+.darkNavigation { --btn-radius: 999px; --input-radius: 999px; }
+.darkNavigation .settingsLink, .darkNavigation .uploadAction { border-radius: 999px; }
+.darkNavigation .settingsLink:last-child { border-radius: 0; }
+.darkNavigation .sidebar { width: 232px; padding: 16px 12px; background: light-dark(#eff8f3, #111e1b); }
+.darkNavigation .meetingsHeading { margin-bottom: 8px; }
+.darkNavigation .meetingsHeading h1 { font-size: 30px; }
+.metrics { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 26px; font-size: 14px; color: var(--ink-70); }
+.metrics b { color: var(--ink); font-weight: 500; }
+.darkNavigation .tableTools { gap: 10px; margin-bottom: 18px; }
+.darkNavigation .tableTools > input { order: -2; flex: 1 1 300px; max-width: none; min-height: 40px; font-size: 14px; padding: 10px 18px; background: var(--paper-raised); }
+.darkNavigation .tableTools > .count { order: 2; flex-basis: 100%; background: none; margin: 0; padding: 0; color: var(--ink-70); font-weight: 400; }
+.darkNavigation .tableTools button, .darkNavigation .tableTools summary { border-radius: 999px; }
+.toolDisclosure { position: relative; }
+.toolDisclosure > summary { cursor: pointer; list-style: none; border: 1px solid var(--rule); padding: 9px 16px; background: var(--paper-raised); font-size: 14px; }
+.toolDisclosure > summary::-webkit-details-marker { display: none; }
+.toolDisclosure > summary:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
+.toolDisclosure[open] > summary { background: var(--sage-soft); border-color: var(--sage); }
+.sortPopover, .extraPopover { position: absolute; right: 0; top: calc(100% + 8px); z-index: 40; width: min(340px, calc(100vw - 32px)); max-height: 65dvh; overflow: auto; padding: 12px; border: 1px solid var(--rule); border-radius: 16px; background: var(--paper-raised); box-shadow: var(--shadow-panel); }
+.extraPopover { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; }
+.darkNavigation .tableHead > *:not(:last-child)::after, .darkNavigation .row > *:not(:last-child)::after { display: none; }
+.darkNavigation .row { min-height: 60px; padding: 10px 0; }
+.darkNavigation .rowSummary { display: none; }
+.darkNavigation .date { font-family: inherit; font-size: 13px; }
+.darkNavigation .durationValue { width: auto; white-space: nowrap; font-family: inherit; font-size: 13px; color: var(--ink); text-align: left; }
+.darkNavigation .people { flex-direction: row; align-items: center; gap: 6px; }
+.avatarGroup { display: flex; gap: 3px; flex-shrink: 0; }
+.initialAvatar { width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--idea-tint); color: var(--idea-ink); font-size: 10px; font-weight: 600; }
+.initialAvatar[data-tone='1'] { background: var(--sage-soft); color: var(--sage); }
+.participantNames { display: flex; flex-direction: column; min-width: 0; }
+.darkNavigation .tableScroll { max-height: calc(100dvh - 200px); }
+@media (max-width: 860px) {
+  .darkNavigation .sidebar { width: 100%; padding: 12px; }
+  .darkNavigation .meetingsHeading h1 { font-size: 24px; }
+  .darkNavigation .settingsLink:last-child { border-radius: 999px; }
+  .darkNavigation .tableScroll { max-height: 70dvh; }
+  .sortPopover, .extraPopover { position: fixed; top: 20dvh; right: 16px; }
+}
