@@ -450,14 +450,8 @@ export default async function MeetingsPage({ searchParams }) {
               <span><b>{stats.week}</b> {t(lang, 'stats.week').toLowerCase()}</span>
               <span><b>{stats.month}</b> {t(lang, 'stats.month').toLowerCase()}</span>
             </p>}
-            <div className={styles.catalogueSearch}><SearchBox /></div>
-            {all.length === 0 ? (
-              <EmptyState lang={lang} />
-            ) : meetings.length === 0 ? (
-              <NoResults lang={lang} />
-            ) : (
-              <>
                 <div className={styles.tableTools}>
+                  <div className={styles.catalogueSearch}><SearchBox /></div>
                   {/* the count used to have a line of its own above the table;
                       it says as much from the left end of this row, and the
                       table starts a head higher */}
@@ -499,18 +493,19 @@ export default async function MeetingsPage({ searchParams }) {
                       Порознь они занимали 452 пикселя и не помещались в ряд
                       ни на одном телефоне */}
                   {/* условия «И/ИЛИ» поверх колоночных фильтров */}
+                  <div className={styles.toolbarActions}>
                   <FilterConditions
                     types={MEETING_TYPES.map((key) => ({ key, label: typeLabel(key, lang) }))}
                   />
                   {/* архив — не пробел в данных, а другой список, и живёт отдельно */}
                   {/* записи — другой список, а не пробел в данных */}
                   <details className={styles.toolDisclosure}>
-                    <summary title={t(lang, 'sort.panel')}><NavigationIcon name="list" />{buildTags(lang)[slots[0]?.tag]?.label ?? t(lang, 'sort.panel')} {slots[0]?.direction === 'asc' ? '↑' : '↓'}</summary>
+                    <summary aria-label={t(lang, 'sort.panel')} title={`${t(lang, 'sort.panel')}: ${buildTags(lang)[slots[0]?.tag]?.label ?? ''} ${slots[0]?.direction === 'asc' ? '↑' : '↓'}`}><NavigationIcon name="list" /></summary>
                     <div className={styles.sortPopover}><Slot slots={slots} facetsBySlot={facetsBySlot} groups={groupTags} /></div>
                   </details>
                   <span className={styles.viewActions}><ViewToggle /></span>
                   <details className={styles.toolDisclosure}>
-                    <summary aria-label={({uk: 'Додаткові дії', ru: 'Дополнительные действия', en: 'More actions'})[lang]}>•••</summary>
+                    <summary aria-label={({uk: 'Додаткові дії', ru: 'Дополнительные действия', en: 'More actions'})[lang]} title={({uk: 'Додаткові дії', ru: 'Дополнительные действия', en: 'More actions'})[lang]}>•••</summary>
                     <div className={styles.extraPopover}>
                       <ExportButton ids={meetings.map((m) => m.id)} />
                       <SavedViews owner={user?.email} />
@@ -527,8 +522,14 @@ export default async function MeetingsPage({ searchParams }) {
                       <ColumnManager />
                     </div>
                   </details>
+                  </div>
                 </div>
-
+            {all.length === 0 ? (
+              <EmptyState lang={lang} />
+            ) : meetings.length === 0 ? (
+              <NoResults lang={lang} />
+            ) : (
+              <>
                 {/* отметка строк — одно состояние на таблицу: шапка, строки и
                     панель действий смотрят в него, а строки остаются серверной
                     разметкой */}

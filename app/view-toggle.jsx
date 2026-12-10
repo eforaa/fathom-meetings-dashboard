@@ -27,20 +27,22 @@ export default function ViewToggle() {
                 className={styles.btn}
                 data-active={!cards}
                 aria-pressed={!cards}
+                aria-label={T('view.table')}
+                title={T('view.table')}
                 onClick={() => set('table')}
             >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M9 10v10" /></svg>
-                {T('view.table')}
             </button>
             <button
                 type="button"
                 className={styles.btn}
                 data-active={cards}
                 aria-pressed={cards}
+                aria-label={T('view.cards')}
+                title={T('view.cards')}
                 onClick={() => set('cards')}
             >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>
-                {T('view.cards')}
             </button>
         </span>
     );

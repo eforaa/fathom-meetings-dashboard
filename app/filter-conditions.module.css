@@ -160,4 +160,5 @@
 }
 .apply:hover { background: var(--sage-hover); }
 
-.trigger { min-height: 38px; padding: 8px 16px; font-size: 14px; color: var(--ink); background: var(--paper-raised); }
+.trigger { position: relative; justify-content: center; width: 40px; height: 40px; padding: 0; font-size: 14px; color: var(--ink); background: var(--paper-raised); }
+.count { position: absolute; top: -5px; right: -5px; }
