@@ -299,3 +299,15 @@
 .add { display: inline-flex; align-items: center; gap: 7px; width: auto; height: auto; min-height: 34px; margin: 10px 0 0; padding: 7px 13px; border: 1px solid var(--sage-edge); border-radius: 999px; color: var(--sage); background: transparent; font-size: 13px; font-weight: 500; line-height: 1.3; }
 .add:hover { background: var(--sage-soft); color: var(--sage); border-color: var(--sage); }
 .add:focus-visible, .all:focus-visible, .node:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
+
+/* Compact catalogue, variant 07. */
+.panel { border: 0; padding: 0; margin-bottom: 0; }
+.head { list-style: none; padding: 0 0 10px; cursor: pointer; }
+.head::-webkit-details-marker { display: none; }
+.head svg { color: var(--ink-70); }
+.panel details:not([open]) .head svg { transform: rotate(-90deg); }
+.head:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
+.title { font-size: 14px; }
+.all, .node { min-height: 32px; padding: 6px 0; border-radius: 0; }
+.all[data-on='true'], .node[data-on='true'] { background: transparent; color: var(--ink); box-shadow: -2px 0 0 var(--sage); padding-left: 8px; }
+.add { min-height: 30px; padding: 5px 12px; font-weight: 400; }

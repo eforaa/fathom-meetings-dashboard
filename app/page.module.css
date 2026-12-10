@@ -1192,7 +1192,11 @@
 .darkNavigation { --btn-radius: 999px; --input-radius: 999px; }
 .darkNavigation .settingsLink, .darkNavigation .uploadAction { border-radius: 999px; }
 .darkNavigation .settingsLink:last-child { border-radius: 0; }
-.darkNavigation .sidebar { width: 232px; padding: 16px 12px; background: light-dark(#eff8f3, #111e1b); }
+.darkNavigation .sidebar { width: 232px; padding: 8px 16px 16px 8px; background: transparent; border-radius: 0; border-right: 1px solid var(--rule); }
+.catalogueAll { display: flex; align-items: center; gap: 10px; min-height: 36px; margin: 0 0 24px; padding: 6px 0 6px 10px; border-left: 2px solid transparent; color: var(--ink); font-size: 14px; text-decoration: none; }
+.catalogueAll[aria-current='page'] { border-left-color: var(--sage); font-weight: 600; }
+.catalogueAll:hover { color: var(--sage); }
+.catalogueTotal { margin-left: auto; font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--ink-45); }
 .darkNavigation .meetingsHeading { margin-bottom: 8px; }
 .darkNavigation .meetingsHeading h1 { font-size: 30px; }
 .metrics { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 26px; font-size: 14px; color: var(--ink-70); }

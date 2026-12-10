@@ -423,6 +423,11 @@ export default async function MeetingsPage({ searchParams }) {
         <div className={styles.layout}>
           {/* sorting sits beside the meetings, on the left */}
           <aside className={styles.sidebar}>
+            <Link href="/" className={styles.catalogueAll} aria-current={!folderId && meetings.length === all.length ? 'page' : undefined}>
+              <NavigationIcon name="list" />
+              <span>{t(lang, 'groups.all')}</span>
+              <span className={styles.catalogueTotal}>{all.length}</span>
+            </Link>
             {stats && <Stats {...stats} lang={lang} compact />}
             {/* папки стоят НАД уровнями группировки: они решают, какие встречи
                 вообще в списке, а группировка — как разложить то, что осталось.

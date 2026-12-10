@@ -49,7 +49,8 @@ export default function Stats({ total, hours, week, month, avg, types, lang, com
         ))}
       </dl></>}
 
-      {compact && <h2 className={styles.typesTitle}>{({uk: "Типи зустрічей", ru: "Типы встреч", en: "Meeting types"})[lang]}</h2>}
+      <details open className={styles.typesSection}>
+      <summary className={styles.typesTitle}>{({uk: "Типи зустрічей", ru: "Типы встреч", en: "Meeting types"})[lang]}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
       {types.length > 0 && (
         <ul className={styles.split}>
           {types.map((type) => (
@@ -70,6 +71,7 @@ export default function Stats({ total, hours, week, month, avg, types, lang, com
           ))}
         </ul>
       )}
+      </details>
     </section>
   );
 }

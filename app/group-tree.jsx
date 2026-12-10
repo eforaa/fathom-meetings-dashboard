@@ -181,24 +181,14 @@ export default function GroupTree({ groups, members, selected }) {
     //--- разметка ------------------------------------------------------------
     return (
         <nav className={styles.panel} aria-label={T('groups.title')}>
-            <div className={styles.head}>
+            <details open>
+            <summary className={styles.head}>
                 <span className={styles.title}>{T('groups.title')}</span>
-
-            </div>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </summary>
 
             {error && <p className={styles.error} role="status">{error}</p>}
 
-            {/* «все встречи» — не папка, а выход из фильтра. Ему нужна своя
-                строка: убрать фильтр повторным нажатием на выбранную папку
-                догадается не каждый */}
-            <button
-                type="button"
-                className={styles.all}
-                data-on={selected ? undefined : 'true'}
-                onClick={() => pick(null)}
-            >
-                <TagIcon />{T('groups.all')}
-            </button>
             <button type="button" className={styles.all}
                 data-on={selected === UNGROUPED ? 'true' : undefined}
                 onClick={() => pick(UNGROUPED)}>
@@ -389,6 +379,7 @@ export default function GroupTree({ groups, members, selected }) {
                 />
             )}
 
+            </details>
         </nav>
     );
 }

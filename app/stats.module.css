@@ -222,11 +222,16 @@
   }
 }
 
-.compact { padding: 8px 0 20px; background: transparent; box-shadow: none; border-radius: 0; backdrop-filter: none; }
+.compact { margin-bottom: 24px; padding: 0; background: transparent; box-shadow: none; border-radius: 0; backdrop-filter: none; }
 .compact::before { display: none; }
-.typesTitle { margin: 0 0 18px; font-size: 16px; font-weight: 600; }
+.typesTitle { display: flex; align-items: center; justify-content: space-between; list-style: none; margin: 0 0 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.typesTitle::-webkit-details-marker { display: none; }
+.typesTitle svg { color: var(--ink-70); }
+.typesSection:not([open]) .typesTitle svg { transform: rotate(-90deg); }
+.typesTitle:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
 .compact .split { margin: 0; padding: 0; border: 0; }
-.compact .item { padding: 9px 0; }
+.compact .item { min-height: 32px; padding: 6px 0; color: var(--ink); }
 .compact .bar { display: none; }
 .compact .label { font-family: inherit; font-size: 13px; white-space: normal; }
-.compact .count { font-family: inherit; font-size: 13px; }
+.compact .count { font-family: inherit; font-size: 13px; color: var(--ink-45); }
+.compact .split { display: flex; }
