@@ -438,7 +438,8 @@ export default async function MeetingsPage({ searchParams }) {
 
           <div className={styles.content}>
             <div className={styles.meetingsHeading}>
-              <h1>{t(lang, 'groups.all')}</h1>
+              {/* привітання з адресою того, хто увійшов; без сесії — колишній заголовок */}
+              <h1>{user?.email ? t(lang, 'home.greeting', { email: user.email }) : t(lang, 'groups.all')}</h1>
               <span className={styles.count}>{all.length}</span>
               <Link href="/upload" className={styles.uploadAction}>
                 <NavigationIcon name="upload" />{t(lang, 'upload.title')}
