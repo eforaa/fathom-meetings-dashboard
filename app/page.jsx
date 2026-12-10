@@ -376,7 +376,7 @@ export default async function MeetingsPage({ searchParams }) {
 
 
   return (
-    <div className={styles.shell}>
+    <div className={`${styles.shell} ${styles.darkNavigation}`}>
       <header className={styles.header}>
         <div className={styles.brand}>
           <Avocado />
@@ -386,29 +386,20 @@ export default async function MeetingsPage({ searchParams }) {
           </span>
         </div>
 
-        {/* Переходы по разделам — своей группой и СОСЕДОМ правой части,
-            а не её содержимым: на телефоне группа уезжает на вторую строку
-            шапки, и там ей нужна вся ширина. Выход, языки и тема остаются
-            на первой — их нажимают, а разделы просматривают. */}
-        <nav className={styles.headerNav}>
-          <Link href="/upload" className={styles.settingsLink}>
-            {t(lang, 'nav.upload')}
-          </Link>
-          <Link href="/connect" className={styles.settingsLink}>
-            {t(lang, 'nav.connect')}
-          </Link>
-          <Link href="/people" className={styles.settingsLink}>
-            {t(lang, 'nav.people')}
-          </Link>
-          <Link href="/records" className={styles.settingsLink}>
-            {t(lang, 'nav.records')}
-          </Link>
-          <Link href="/bin" className={styles.settingsLink}>
-            {t(lang, 'bin.nav')}
-          </Link>
-          <Link href="/settings" className={styles.settingsLink}>
-            {t(lang, 'nav.settings')}
-          </Link>
+        <nav className={styles.headerNav} aria-label={t(lang, 'brand.name')}>
+          {[
+            ['/', 'nav.records', 'list'],
+            ['/upload', 'nav.upload', 'mic'],
+            ['/people', 'nav.people', 'people'],
+            ['/connect', 'nav.connect', 'plug'],
+            ['/bin', 'bin.nav', 'bin'],
+            ['/settings', 'nav.settings', 'settings'],
+          ].map(([href, label, icon]) => (
+            <Link key={href} href={href} className={styles.settingsLink}
+              data-active={href === '/'} aria-current={href === '/' ? 'page' : undefined}>
+              <NavigationIcon name={icon} />{t(lang, label)}
+            </Link>
+          ))}
         </nav>
 
         <div className={styles.headerActions}>
@@ -445,6 +436,13 @@ export default async function MeetingsPage({ searchParams }) {
           </aside>
 
           <div className={styles.content}>
+            <div className={styles.meetingsHeading}>
+              <h1>{t(lang, 'groups.all')}</h1>
+              <span className={styles.count}>{all.length}</span>
+              <Link href="/upload" className={styles.uploadAction}>
+                <NavigationIcon name="upload" />{t(lang, 'upload.title')}
+              </Link>
+            </div>
             {all.length === 0 ? (
               <EmptyState lang={lang} />
             ) : meetings.length === 0 ? (
@@ -802,4 +800,17 @@ function NoResults({ lang }) {
       </Link>
     </div>
   );
+}
+
+function NavigationIcon({ name }) {
+  const paths = {
+    list: 'M8 6h12M8 12h12M8 18h12M3 6h1M3 12h1M3 18h1',
+    mic: 'M12 15a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v7a3 3 0 0 0 3 3ZM5 11v1a7 7 0 0 0 14 0v-1M12 19v3M8 22h8',
+    people: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
+    plug: 'M8 2v5M16 2v5M5 7h14v4a7 7 0 0 1-14 0ZM12 18v4',
+    bin: 'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7',
+    settings: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1Z',
+    upload: 'M12 3v12M7 10l5 5 5-5M4 15v6h16v-6',
+  };
+  return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>;
 }

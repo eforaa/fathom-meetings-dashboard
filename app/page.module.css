@@ -1078,3 +1078,112 @@
     flex-wrap: wrap;
   }
 }
+
+/* Design 01: dark navigation, independent light workspace. */
+.darkNavigation {
+  --sage: light-dark(#00744f, #67dbaf);
+  --sage-soft: light-dark(#e2f5ec, #153b30);
+  --sage-hover: light-dark(#005b3d, #8ee8c5);
+  --sage-edge: light-dark(#a6d9c2, #346b55);
+  --paper: light-dark(#f8fafc, #0a0e1a);
+  --row-alt: light-dark(#fcfdfd, #121828);
+  padding-left: 208px;
+}
+.darkNavigation .header {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 208px;
+  height: 100dvh;
+  padding: 24px 14px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+  overflow-y: auto;
+  background: linear-gradient(160deg, #003d31, #002c24);
+  color: #f2fff9;
+  border: none;
+  color-scheme: dark;
+  --ink: #f2fff9;
+  --ink-70: #d3ebe1;
+  --ink-45: #c1dcd0;
+  --paper: #00392d;
+  --paper-raised: #07513f;
+  --wash: #07513f;
+  --rule: #477363;
+  --sage: #98e9bf;
+}
+.darkNavigation .brand { gap: 8px; padding: 0 5px; }
+.darkNavigation .brandName { color: #fff; background: none; font-size: 17px; }
+.darkNavigation .brandKicker { display: none; }
+.darkNavigation .headerNav {
+  margin: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+.darkNavigation .settingsLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: #e7f6ef;
+  font-size: 14px;
+  font-weight: 500;
+}
+.darkNavigation .settingsLink svg { flex: 0 0 18px; }
+.darkNavigation .settingsLink:hover { background: #07513f; color: #fff; }
+.darkNavigation .settingsLink[data-active='true'] { background: #006744; color: #fff; }
+.darkNavigation .settingsLink:last-child { margin-top: 16px; border-top: 1px solid #477363; border-radius: 0; padding-top: 20px; }
+.darkNavigation .headerActions { margin-top: auto; gap: 8px; flex-wrap: wrap; }
+.darkNavigation .body { padding: 20px 20px 32px 12px; }
+.darkNavigation .layout { gap: 16px; }
+.darkNavigation .sidebar {
+  width: 224px;
+  top: 20px;
+  padding: 10px;
+  border-radius: 14px;
+  background: light-dark(#f0f7f4, #111e1b);
+}
+.darkNavigation .content { padding-top: 2px; }
+.meetingsHeading { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.meetingsHeading h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.025em; }
+.uploadAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--sage);
+  color: var(--on-sage);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.uploadAction:hover { background: var(--sage-hover); }
+.darkNavigation .tableTools { justify-content: flex-start; gap: 8px; margin-bottom: 12px; }
+.darkNavigation .tableScroll { border-radius: 10px; max-height: calc(100dvh - 156px); box-shadow: var(--ring); }
+.darkNavigation .tableHead { font-family: inherit; font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.darkNavigation .row { padding: 6px 0; min-height: 44px; }
+.darkNavigation .count { background: var(--sage-soft); border: none; color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 600; }
+.darkNavigation a:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
+@media (max-width: 1200px) {
+  .darkNavigation { padding-left: 184px; }
+  .darkNavigation .header { width: 184px; padding: 20px 10px; }
+  .darkNavigation .sidebar { width: 190px; padding: 6px; }
+  .darkNavigation .brandName { font-size: 15px; }
+}
+@media (max-width: 860px) {
+  .darkNavigation { padding-left: 0; }
+  .darkNavigation .header { position: relative; inset: auto; width: 100%; height: auto; padding: 14px; gap: 14px; }
+  .darkNavigation .headerNav { flex-direction: row; justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+  .darkNavigation .settingsLink { white-space: nowrap; flex-shrink: 0; }
+  .darkNavigation .settingsLink:last-child { margin-top: 0; padding-top: 10px; border: 0; border-radius: 9px; }
+  .darkNavigation .headerActions { margin-top: 0; }
+  .darkNavigation .body { padding: 16px 12px; }
+  .darkNavigation .sidebar { position: static; width: 100%; }
+  .darkNavigation .tableScroll { max-height: 70dvh; }
+  .meetingsHeading h1 { font-size: 22px; }
+}
