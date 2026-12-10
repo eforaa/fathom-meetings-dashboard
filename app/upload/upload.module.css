@@ -120,3 +120,11 @@
   font-size: var(--text-tiny);
   color: var(--ink-45);
 }
+
+.back { font-family: inherit; font-size: 13px; }
+.card { border: 1px solid var(--rule); box-shadow: none; padding: 24px; gap: 18px; }
+.picker { width: 100%; border: 1px dashed var(--sage-edge); border-radius: 8px; padding: 28px 16px; text-align: center; }
+.pickerLabel { border: 1px solid var(--rule); box-shadow: none; border-radius: 999px; }
+.send { min-height: 38px; }
+.recordingsLink { display: inline-flex; margin-top: 20px; color: var(--sage); font-size: 13px; text-decoration: none; }
+.recordingsLink:hover { text-decoration: underline; }

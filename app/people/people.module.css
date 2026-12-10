@@ -123,3 +123,15 @@
   color: var(--ink-45);
 }
 .msep { color: var(--ink-25); }
+
+.back { font-family: inherit; margin-bottom: 20px; font-size: 13px; }
+.row { min-height: 68px; border-radius: 0; padding: 12px 4px; }
+.mrow { padding: 14px 4px; border-radius: 0; }
+.avatar { background: var(--sage-soft); color: var(--sage); font-family: inherit; }
+.meetings, .count, .mmeta { font-family: inherit; font-variant-numeric: tabular-nums; }
+.sub { flex-wrap: wrap; overflow-wrap: anywhere; }
+.searchBar { display: flex; align-items: center; gap: 8px; margin: 0 0 20px; }
+.searchBar input { flex: 1; min-width: 0; padding: 11px 16px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper-raised); color: var(--ink); font: inherit; }
+.searchBar button { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--rule); border-radius: 50%; background: var(--paper-raised); color: var(--ink); cursor: pointer; }
+.searchBar a { padding: 8px; color: var(--ink-70); text-decoration: none; }
+@media(max-width:600px) { .identities { overflow-wrap: anywhere; } .chip { max-width: 100%; } }

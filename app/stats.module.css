@@ -235,3 +235,7 @@
 .compact .label { font-family: inherit; font-size: 13px; white-space: normal; }
 .compact .count { font-family: inherit; font-size: 13px; color: var(--ink-45); }
 .compact .split { display: flex; }
+.item { text-decoration: none; }
+.compact .item:hover { background: var(--wash); color: var(--sage); }
+.compact .item[aria-current] { box-shadow: -2px 0 0 var(--sage); padding-left: 8px; color: var(--sage); font-weight: 500; }
+.item:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }

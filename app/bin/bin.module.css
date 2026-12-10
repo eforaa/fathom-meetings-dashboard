@@ -123,3 +123,9 @@
 }
 .restore:hover { background: var(--sage-hover); }
 .restore:disabled { opacity: 0.6; cursor: default; }
+
+.list { gap: 0; border-top: 1px solid var(--rule); }
+.row { background: transparent; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; box-shadow: none; padding: 16px 4px; }
+.empty { background: var(--paper-raised); border-style: solid; }
+.meta { font-family: inherit; }
+@media(max-width:600px) { .row { flex-wrap: wrap; } .info { flex-basis: 100%; } }

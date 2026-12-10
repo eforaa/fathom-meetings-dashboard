@@ -8,7 +8,6 @@ import SettingsForm from './settings-form';
 import SyncLog from './sync-log';
 import { getLang } from '@/lib/i18n/server';
 import { t } from '@/lib/i18n';
-import LangSwitch from '../lang-switch';
 import styles from './settings.module.css';
 
 export const dynamic = 'force-dynamic';
@@ -39,7 +38,7 @@ export default async function SettingsPage() {
                 <BackIcon />
                 {t(lang, 'settings.allMeetings')}
             </Link>
-              <LangSwitch />
+
             </div>
 
             <header className={styles.head}>

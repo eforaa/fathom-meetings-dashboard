@@ -71,7 +71,7 @@ export default async function MeetingPage({ params }) {
   return (
     <main className={styles.page}>
       <Link href="/" className={styles.back}>
-        ← archive
+        ← {t(lang, 'groups.all')}
       </Link>
 
       <div className={styles.titleRow}>

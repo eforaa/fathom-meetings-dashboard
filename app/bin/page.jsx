@@ -5,7 +5,6 @@ import { formatDate, formatTime, meetingTitle, meetingTypes, typeLabel } from '@
 import { createClientForServer } from '@/lib/supabase-auth';
 import { getLang } from '@/lib/i18n/server';
 import { t } from '@/lib/i18n';
-import LangSwitch from '../lang-switch';
 import BinList from './bin-list';
 import styles from './bin.module.css';
 
@@ -39,7 +38,7 @@ export default async function BinPage() {
                 <Link href="/" className={styles.back}>
                     ← {t(lang, 'bin.back')}
                 </Link>
-                <LangSwitch />
+
             </div>
 
             <h1 className={styles.title}>{t(lang, 'bin.title')}</h1>

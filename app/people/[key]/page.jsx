@@ -5,6 +5,7 @@ import { getMeetings } from '@/lib/queries';
 import { groupPeople, findPerson } from '@/lib/people';
 import { formatDate, formatDuration, meetingTitle, meetingTitleSource } from '@/lib/format';
 import { createClientForServer } from '@/lib/supabase-auth';
+import { t } from '@/lib/i18n';
 import { getLang } from '@/lib/i18n/server';
 import styles from '../people.module.css';
 
@@ -34,7 +35,7 @@ export default async function PersonPage({ params }) {
   return (
     <main className={styles.page}>
       <Link href="/people" className={styles.back}>
-        ← people
+        ← {t(lang, 'people.title')}
       </Link>
 
       <div className={styles.head}>

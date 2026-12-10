@@ -5,10 +5,10 @@ import styles from './login.module.css';
 
 export default function LoginPage() {
   return (
-    <main className={styles.page}>
+    <div>
       <Suspense fallback={<div className={styles.card} />}>
         <LoginForm />
       </Suspense>
-    </main>
+    </div>
   );
 }

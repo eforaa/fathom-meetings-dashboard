@@ -5,6 +5,11 @@
   padding: 28px 32px 96px;
 }
 
+.page .back { font-family: inherit; font-size: 13px; margin-bottom: 20px; letter-spacing: 0; }
+.page .head { margin-bottom: 24px; }
+.page .sectionTitle { font-family: inherit; font-size: 14px; color: var(--ink); text-transform: none; letter-spacing: 0; }
+.page .card { box-shadow: none; }
+
 /* Back link */
 
 .back {

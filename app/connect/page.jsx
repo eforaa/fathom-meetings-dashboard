@@ -5,7 +5,6 @@ import { tokenForOwner } from '@/lib/mcp-server';
 import ConnectPanel from './connect-panel';
 import { getLang } from '@/lib/i18n/server';
 import { t } from '@/lib/i18n';
-import LangSwitch from '../lang-switch';
 import styles from './connect.module.css';
 
 export const dynamic = 'force-dynamic';
@@ -33,9 +32,9 @@ export default async function ConnectPage() {
     <main className={styles.page}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
       <Link href="/" className={styles.back}>
-        ← dashboard
+        ← {t(lang, 'groups.all')}
       </Link>
-        <LangSwitch />
+
       </div>
 
       <h1 className={styles.title}>{t(lang, 'connect.title')}</h1>

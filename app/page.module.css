@@ -31,6 +31,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  text-decoration: none;
 }
 
 /* the name and the kicker keep their shared baseline; the mark is centred

@@ -1,0 +1,22 @@
+.frame {
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow-card: none;
+  --glass-bg: var(--paper-raised);
+  --text-h1: 28px;
+}
+.content { min-width: 0; }
+.content > main { width: 100%; max-width: 1200px; margin: 0; padding: 28px 32px 64px; }
+.content[data-section='/upload'] > main,
+.content[data-section='/connect'] > main,
+.content[data-section='/settings'] > main { max-width: 880px; }
+.content h1 { font-family: var(--font-ui), -apple-system, sans-serif; font-size: 28px; line-height: 1.25; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.content input:not([type='checkbox']):not([type='radio']):not([type='file']),
+.content select, .content textarea { font-family: inherit; max-width: 100%; }
+.content input:not([type='checkbox']):not([type='radio']):not([type='file']), .content select { min-height: 36px; }
+.content button, .content input, .content select { scroll-margin: 20px; }
+.content button:focus-visible, .content a:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
+@media(max-width:860px) {
+  .content > main { padding: 20px 16px 48px; }
+  .content h1 { font-size: 24px; }
+}

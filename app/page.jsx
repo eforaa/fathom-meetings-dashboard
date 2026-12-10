@@ -35,8 +35,6 @@ import { FOLDER_KEY, UNGROUPED, folderMeetingIds, groupPath, buildGroupTree, fla
 import { createClientForServer } from '@/lib/supabase-auth';
 import { getLang } from '@/lib/i18n/server';
 import { t, plural } from '@/lib/i18n';
-import LangSwitch from './lang-switch';
-import Avocado from './avocado';
 import { listColumns } from '@/lib/columns';
 import Outline from './outline';
 import RowNav from './row-nav';
@@ -50,8 +48,6 @@ import TypePicker from './type-picker';
 import CustomCell from './custom-cell';
 import ColumnManager, { ColumnHeader } from './column-manager';
 import Slot from './slot';
-import SignOut from './signout';
-import ThemeToggle from './toggle';
 import SortableHeader from './sortable-header';
 import ArchiveFilter from './archive-filter';
 import SourceFilter from './source-filter';
@@ -70,6 +66,8 @@ import ViewToggle from './view-toggle';
 import CardsView from './cards-view';
 import ExportButton from './export-button';
 import Stats from './stats';
+import { AppNavigation, NavigationIcon } from './app-frame';
+import { readCatalogueType, filterCatalogueType } from '@/lib/catalogue-type';
 import GroupTree from './group-tree';
 import styles from './page.module.css';
 
@@ -233,7 +231,9 @@ export default async function MeetingsPage({ searchParams }) {
   //global search (?q=) over titles, summaries, transcripts and participants
   const query = String(sp.q ?? '').trim();
   const searchIds = query.length >= 2 ? await searchMeetingIds(user?.email, query) : null;
-  const searched = searchIds ? all.filter((m) => searchIds.has(m.id)) : all;
+  const selectedType = readCatalogueType(sp.type);
+  const typed = filterCatalogueType(all, selectedType);
+  const searched = searchIds ? typed.filter((m) => searchIds.has(m.id)) : typed;
 
   //отбор по датам (?from=&to=) — до всего остального: он самый дешёвый и
   //отсекает больше всех
@@ -378,39 +378,7 @@ export default async function MeetingsPage({ searchParams }) {
 
   return (
     <div className={`${styles.shell} ${styles.darkNavigation}`}>
-      <header className={styles.header}>
-        <div className={styles.brand}>
-          <Avocado />
-          <span className={styles.brandText}>
-            <span className={styles.brandName}>{t(lang, 'brand.name')}</span>
-            <span className={styles.brandKicker}>{t(lang, 'brand.kicker')}</span>
-          </span>
-        </div>
-
-        <nav className={styles.headerNav} aria-label={t(lang, 'brand.name')}>
-          {[
-            ['/', 'nav.records', 'list'],
-            ['/upload', 'nav.upload', 'mic'],
-            ['/people', 'nav.people', 'people'],
-            ['/connect', 'nav.connect', 'plug'],
-            ['/bin', 'bin.nav', 'bin'],
-            ['/settings', 'nav.settings', 'settings'],
-          ].map(([href, label, icon]) => (
-            <Link key={href} href={href} className={styles.settingsLink}
-              data-active={href === '/'} aria-current={href === '/' ? 'page' : undefined}>
-              <NavigationIcon name={icon} />{t(lang, label)}
-            </Link>
-          ))}
-        </nav>
-
-        <div className={styles.headerActions}>
-          <LangSwitch />
-          <ThemeToggle />
-          {/* выход — в самом правом углу, напротив названия: край строки
-              находят не глядя, а язык с темой трогают куда реже */}
-          <SignOut email={user?.email} />
-        </div>
-      </header>
+      <AppNavigation lang={lang} email={user?.email} />
 
       {/* «?» в любом месте страницы показывает, что вообще можно нажимать */}
       <ShortcutsHelp />
@@ -423,12 +391,12 @@ export default async function MeetingsPage({ searchParams }) {
         <div className={styles.layout}>
           {/* sorting sits beside the meetings, on the left */}
           <aside className={styles.sidebar}>
-            <Link href="/" className={styles.catalogueAll} aria-current={!folderId && meetings.length === all.length ? 'page' : undefined}>
+            <Link href="/" className={styles.catalogueAll} aria-current={!selectedType && !folderId && meetings.length === all.length ? 'page' : undefined}>
               <NavigationIcon name="list" />
               <span>{t(lang, 'groups.all')}</span>
               <span className={styles.catalogueTotal}>{all.length}</span>
             </Link>
-            {stats && <Stats {...stats} lang={lang} compact />}
+            {stats && <Stats {...stats} lang={lang} compact selectedType={selectedType} cardView={cardView} />}
             {/* папки стоят НАД уровнями группировки: они решают, какие встречи
                 вообще в списке, а группировка — как разложить то, что осталось.
                 Порядок на экране повторяет порядок применения */}
@@ -457,6 +425,9 @@ export default async function MeetingsPage({ searchParams }) {
             </p>}
                 <div className={styles.tableTools}>
                   <div className={styles.catalogueSearch}><SearchBox /></div>
+                  {selectedType && <Link href={cardView ? '/?view=cards' : '/'} className={styles.onlyChip}>
+                    {selectedType === '__untyped' ? t(lang, 'group.noType') : typeLabel(selectedType, lang)} <span aria-hidden="true">×</span>
+                  </Link>}
                   {/* the count used to have a line of its own above the table;
                       it says as much from the left end of this row, and the
                       table starts a head higher */}
@@ -825,17 +796,4 @@ function NoResults({ lang }) {
       </Link>
     </div>
   );
-}
-
-function NavigationIcon({ name }) {
-  const paths = {
-    list: 'M8 6h12M8 12h12M8 18h12M3 6h1M3 12h1M3 18h1',
-    mic: 'M12 15a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v7a3 3 0 0 0 3 3ZM5 11v1a7 7 0 0 0 14 0v-1M12 19v3M8 22h8',
-    people: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
-    plug: 'M8 2v5M16 2v5M5 7h14v4a7 7 0 0 1-14 0ZM12 18v4',
-    bin: 'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7',
-    settings: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1Z',
-    upload: 'M12 3v12M7 10l5 5 5-5M4 15v6h16v-6',
-  };
-  return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>;
 }

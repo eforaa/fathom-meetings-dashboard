@@ -2,7 +2,6 @@ import Link from 'next/link';
 import UploadForm from './upload-form';
 import { getLang } from '@/lib/i18n/server';
 import { t } from '@/lib/i18n';
-import LangSwitch from '../lang-switch';
 import styles from './upload.module.css';
 
 export const dynamic = 'force-dynamic';
@@ -33,13 +32,14 @@ export default async function UploadPage() {
         <Link href="/" className={styles.back}>
           {t(lang, 'upload.back')}
         </Link>
-        <LangSwitch />
+
       </div>
 
       <h1 className={styles.title}>{t(lang, 'upload.title')}</h1>
       <p className={styles.lede}>{t(lang, 'upload.lede')}</p>
 
       <UploadForm labels={labels} />
+      <Link href="/?recordings=1" className={styles.recordingsLink}>{t(lang, 'recordings.button')} →</Link>
     </main>
   );
 }

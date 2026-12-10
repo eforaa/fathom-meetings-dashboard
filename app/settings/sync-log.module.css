@@ -5,6 +5,7 @@
 .section {
   margin-top: 32px;
 }
+.section .sectionTitle { font-family: inherit; font-size: 14px; color: var(--ink); text-transform: none; letter-spacing: 0; }
 
 .sectionTitle {
   margin: 0 0 14px;

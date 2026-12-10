@@ -3,6 +3,7 @@ import { getLang } from '@/lib/i18n/server';
 import { t } from '@/lib/i18n';
 import { LangProvider } from './lang-context';
 import CommandPalette from './command-palette';
+import AppFrame from './app-frame';
 import { DM_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 
@@ -67,7 +68,7 @@ export default async function RootLayout({ children }) {
     >
       <body>
         <LangProvider lang={lang}>
-          {children}
+          <AppFrame lang={lang}>{children}</AppFrame>
           <CommandPalette />
         </LangProvider>
       </body>

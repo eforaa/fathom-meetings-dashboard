@@ -6,7 +6,6 @@ import { createClientForServer } from '@/lib/supabase-auth';
 import RecordsTable from './records-table';
 import { getLang } from '@/lib/i18n/server';
 import { t } from '@/lib/i18n';
-import LangSwitch from '../lang-switch';
 import styles from './records.module.css';
 
 export const dynamic = 'force-dynamic';
@@ -41,9 +40,9 @@ export default async function RecordsPage() {
     <main className={styles.page}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
       <Link href="/" className={styles.back}>
-        ← dashboard
+        ← {t(lang, 'groups.all')}
       </Link>
-        <LangSwitch />
+
       </div>
 
       <h1 className={styles.title}>{t(lang, 'records.title')}</h1>

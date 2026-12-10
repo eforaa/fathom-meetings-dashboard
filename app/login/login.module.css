@@ -79,3 +79,8 @@
   opacity: 0.6;
   cursor: default;
 }
+
+.page { background: var(--paper); }
+.card { max-width: 380px; border-radius: 12px; padding: 32px; box-shadow: none; }
+.eyebrow { font-family: inherit; font-size: 13px; letter-spacing: 0; text-transform: none; }
+.button { border-radius: 999px; min-height: 42px; }

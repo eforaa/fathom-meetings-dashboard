@@ -3,6 +3,8 @@
   margin: 0 auto;
   padding: 24px 28px 64px;
 }
+.page .back { font-family: inherit; font-size: 13px; }
+.page .facts { font-family: inherit; font-size: 13px; gap: 10px 16px; }
 
 .back {
   display: inline-block;

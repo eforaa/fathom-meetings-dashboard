@@ -4,6 +4,11 @@
   padding: 32px 24px 80px;
 }
 
+.page .back { font-family: inherit; font-size: 13px; }
+.page .card { background: var(--paper-raised); padding: 20px; border-radius: 12px; box-shadow: none; }
+.page .step { font-family: inherit; font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--ink); font-weight: 500; }
+.page .fieldRow { flex-wrap: wrap; }
+
 .back {
   display: inline-block;
   margin-bottom: 20px;

@@ -1,4 +1,5 @@
 import { t } from '@/lib/i18n';
+import Link from 'next/link';
 import styles from './stats.module.css';
 
 //Сводка над панелью сортировки: сколько встреч, четыре цифры и разбивка по
@@ -13,7 +14,7 @@ import styles from './stats.module.css';
 //на любую ширину и почти ничего не говорила, потому что один серый кусок «без
 //типа» съедал её почти целиком. Полоса у каждой строки своей длины этой беды
 //лишена — строки сравниваются друг с другом, а не с одним великаном.
-export default function Stats({ total, hours, week, month, avg, types, lang, compact = false }) {
+export default function Stats({ total, hours, week, month, avg, types, lang, compact = false, selectedType = null, cardView = false }) {
   const figures = [
     { label: t(lang, 'stats.hours'), value: hours },
     { label: t(lang, 'stats.week'), value: week },
@@ -54,7 +55,8 @@ export default function Stats({ total, hours, week, month, avg, types, lang, com
       {types.length > 0 && (
         <ul className={styles.split}>
           {types.map((type) => (
-            <li key={type.key} className={styles.item} data-type={type.key}>
+            <li key={type.key} data-type={type.key}>
+              <Link className={styles.item} data-type={type.key} aria-current={selectedType === type.key ? 'true' : undefined} href={`/?type=${type.key}${cardView ? '&view=cards' : ''}`}>
               {/* полоса — фон строки, а не отдельная деталь: так она добавляет
                   ритм, ничего не занимая по высоте. Число рядом говорит то же
                   самое точно, поэтому от полосы скрывающему её читателю ничего
@@ -67,6 +69,7 @@ export default function Stats({ total, hours, week, month, avg, types, lang, com
               <span className={styles.dot} data-type={type.key} />
               <span className={styles.label}>{type.label}</span>
               <span className={styles.count}>{type.count}</span>
+              </Link>
             </li>
           ))}
         </ul>
